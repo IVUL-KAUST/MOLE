@@ -293,21 +293,11 @@ def evaluate_lengths(pred_metadata, schema = "ar" , columns = None):
     return length_forcing
 
 def get_schema_from_path(json_path):
-    id = get_id_from_path(json_path)
-    if id in eval_datasets_ids["ar"]["test"]:
-        return "ar"
-    elif id in eval_datasets_ids["en"]["test"]:
-        return "en"
-    elif id in eval_datasets_ids["jp"]["test"]:
-        return "jp"
-    elif id in eval_datasets_ids["fr"]["test"]:
-        return "fr"
-    elif id in eval_datasets_ids["ru"]["test"]:
-        return "ru"
-    elif id in eval_datasets_ids["multi"]["test"]:
-        return "multi"
-    else:
-        raise Exception(f"Schema not found for {id}")
+    paper_id = get_id_from_path(json_path)
+    for schema, splits in eval_datasets_ids.items():
+        if schema in schemata and any(paper_id in ids for ids in splits.values()):
+            return schema
+    raise Exception(f"Schema not found for {paper_id}")
 
 def evaluate_metadata(
     gold_metadata, pred_metadata, use_annotations_paper=False, schema="ar", return_columns=False
