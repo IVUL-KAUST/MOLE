@@ -42,11 +42,10 @@ def plot_by_length():
         if model_name in non_browsing_models:
             continue
         arxiv_id = get_id_from_path(json_file)
-        schema = get_schema_from_path(json_file)
         if arxiv_id not in ids:
             continue
-        else:
-            found_ids.append(arxiv_id)
+        schema = get_schema_from_path(json_file)
+        found_ids.append(arxiv_id)
         if model_name not in metric_results:
             metric_results[model_name] = []
         metric_results[model_name].append(evaluate_lengths(results["metadata"], schema = schema, columns = ["Name", "Description", "Provider", "Derived From", "Tasks"]))
@@ -471,9 +470,9 @@ def plot_table():
     for json_file in json_files:
         results = json.load(open(json_file))
         arxiv_id = get_id_from_path(json_file)
-        schema = get_schema_from_path(json_file)
         if arxiv_id not in ids:
             continue
+        schema = get_schema_from_path(json_file)
         model_name = results["config"]["model_name"]
         pred_metadata = results["metadata"]
         if model_name not in metric_results:
